@@ -1,77 +1,19 @@
 <!doctype html>
-<html lang="id">
-<head>
+<html lang="id"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#166534"><meta name="description" content="Aplikasi absensi dan sensus pengajian">
-<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#166534"><meta name="description" content="Aplikasi Absensi Pengajian">
+<link rel="manifest" href="./manifest.json"><link rel="icon" href="./icon-192.png">
 <title>Absensi Pengajian</title>
-</head>
-<body>
-<header class="topbar"><div><div class="eyebrow">SISTEM INFORMASI WARGA</div><h1>Absensi Pengajian</h1></div><button id="logoutBtn" class="ghost hidden">Keluar</button></header>
-<main>
-<section id="loginView" class="panel login">
-  <div class="brand">AP</div><h2>Selamat datang</h2><p class="muted">Masuk untuk mengelola absensi dan sensus warga.</p>
-  <label>Username<input id="username" autocomplete="username" placeholder="Username"></label>
-  <label>Password<input id="password" type="password" autocomplete="current-password" placeholder="Password"></label>
-  <button id="loginBtn" class="primary full">Masuk</button><p id="loginMsg" class="message"></p>
-</section>
-<section id="appView" class="hidden">
-  <div class="welcome"><div><span class="muted small">Assalamu'alaikum,</span><h2 id="who">Koordinator</h2></div><span id="roleBadge" class="pill">ADMIN</span></div>
-  <nav class="tabs">
-    <button class="tab active" data-page="dashboard">Ringkasan</button><button class="tab" data-page="members">Data Warga</button><button class="tab" data-page="attendance">Absensi</button><button class="tab" data-page="reports">Laporan</button><button class="tab admin-only" data-page="users">Koordinator</button>
-  </nav>
-  <section id="page-dashboard" class="page">
-    <div class="section-head"><div><h2>Dashboard</h2><p class="muted">Ringkasan data warga dan kehadiran</p></div><button class="small-btn" id="refreshBtn">Muat ulang</button></div>
-    <div class="stats"><article class="stat"><span>Total warga</span><b id="totalMembers">0</b></article><article class="stat"><span>Hadir hari ini</span><b id="todayPresent">0</b></article><article class="stat"><span>Izin / sakit</span><b id="todayExcused">0</b></article><article class="stat"><span>Alpa</span><b id="todayAbsent">0</b></article></div>
-    <div class="panel"><h3>Komposisi sensus</h3><div id="censusSummary" class="census-list"></div></div>
-    <div class="panel"><h3>Perkembangan generus</h3><p class="muted small">Jumlah warga kategori PAUD sampai SMA.</p><div id="generusChart" class="census-list"></div></div>
-    <div class="panel"><h3>Akses cepat</h3><div class="quick"><button data-goto="members">＋ Tambah warga</button><button data-goto="attendance">✓ Isi absensi</button><button data-goto="reports">▤ Lihat laporan</button></div></div>
-  </section>
-  <section id="page-members" class="page hidden">
-    <div class="section-head"><div><h2>Data warga</h2><p class="muted">Database individu untuk sensus dan absensi</p></div><button class="primary small-btn" id="addMemberBtn">＋ Tambah</button></div>
-    <input id="memberSearch" class="search" placeholder="Cari nama warga…">
-    <div id="memberList" class="list"></div>
-    <div id="memberForm" class="panel hidden">
-      <h3 id="memberFormTitle">Tambah warga</h3><input id="memberId" type="hidden">
-      <label>Nama lengkap<input id="mName" placeholder="Nama sesuai data"></label>
-      <div class="two"><label>Jenis kelamin<select id="mGender"><option value="">Pilih</option><option>Laki-laki</option><option>Perempuan</option></select></label><label>Tanggal lahir<input id="mBirth" type="date"></label></div>
-      <div class="two"><label>Kategori sensus<select id="mCategory"></select></label><label>Kelompok / wilayah<input id="mGroup" placeholder="Contoh: Kelompok A"></label></div>
-      <label>Alamat<textarea id="mAddress" rows="2" placeholder="Alamat (opsional)"></textarea></label>
-      <div class="two"><label>Status keluarga<select id="mFamily"><option value="">Tidak ditentukan</option><option>Menikah</option><option>Belum menikah</option><option>Janda</option><option>Duda</option></select></label><label>Hubungan dalam keluarga<select id="mRelation"><option value="">Tidak ditentukan</option><option>Kepala keluarga</option><option>Suami</option><option>Istri</option><option>Anak</option><option>Orang tua</option><option>Anggota keluarga lain</option></select></label></div>
-      <label>Nomor keluarga / KK<input id="mFamilyId" placeholder="Nomor KK atau kode keluarga"></label>
-      <p class="muted small">Kategori dapat disarankan otomatis dari tanggal lahir. Pra Nikah, Janda, dan Duda dipilih sesuai kondisi.</p>
-      <div class="actions"><button id="cancelMember" class="ghost">Batal</button><button id="saveMember" class="primary">Simpan warga</button></div><p id="memberMsg" class="message"></p>
-    </div>
-    <div class="panel"><h3>Mutasi warga</h3><p class="muted small">Catat pindah masuk, pindah keluar, atau perubahan kelompok.</p>
-      <div class="two"><label>Warga<select id="mutationMember"></select></label><label>Jenis mutasi<select id="mutationType"><option>Pindah masuk</option><option>Pindah keluar</option><option>Pindah kelompok</option></select></label></div>
-      <div class="two"><label>Tanggal mutasi<input id="mutationDate" type="date"></label><label>Kelompok tujuan (untuk pindah kelompok)<select id="mutationGroup"></select></label></div>
-      <label>Keterangan<input id="mutationNote" placeholder="Alamat tujuan / keterangan"></label>
-      <button id="saveMutation" class="primary full">Simpan mutasi</button><p id="mutationMsg" class="message"></p>
-    </div>
-  </section>
-  <section id="page-attendance" class="page hidden">
-    <div class="section-head"><div><h2>Absensi pengajian</h2><p class="muted">Pilih tanggal dan tandai kehadiran</p></div></div>
-    <div class="panel">
-      <div class="two"><label>Tanggal kegiatan<input id="attDate" type="date"></label><label>Kelompok<select id="attGroup"><option value="">Semua kelompok</option></select></label></div>
-      <input id="attSearch" class="search" placeholder="Cari nama warga…">
-      <div class="attendance-tools"><button class="small-btn" id="markAllPresent">Tandai semua hadir</button><span id="attCount" class="muted small">0 warga</span></div>
-      <div id="attendanceList" class="list"></div>
-      <button id="saveAttendance" class="primary full">Simpan absensi</button><p id="attMsg" class="message"></p>
-    </div>
-  </section>
-  <section id="page-reports" class="page hidden">
-    <div class="section-head"><div><h2>Laporan bulanan</h2><p class="muted">Rekap kehadiran dan sensus</p></div></div>
-    <div class="panel"><div class="two"><label>Bulan<input id="reportMonth" type="month"></label><label>Kelompok<select id="reportGroup"><option value="">Semua kelompok</option></select></label></div><button id="loadReport" class="primary full">Tampilkan laporan</button></div>
-    <div id="reportResult" class="panel"><p class="muted">Pilih bulan lalu tampilkan laporan.</p></div>
-    <div class="panel"><h3>Rekap sensus</h3><div id="censusReport"></div></div>
-  </section>
-  <section id="page-users" class="page hidden admin-only">
-    <div class="section-head"><div><h2>Koordinator</h2><p class="muted">Buat akun koordinator kelompok</p></div></div>
-    <div class="panel"><label>Nama koordinator<input id="uName" placeholder="Nama lengkap"></label><label>Username<input id="uUser" placeholder="Username baru"></label><label>Password sementara<input id="uPass" type="password" placeholder="Minimal 8 karakter"></label><label>Kelompok<select id="uGroup"></select></label><button id="createUser" class="primary full">Buat akun</button><p id="userMsg" class="message"></p></div>
-  </section>
-</section>
-<div id="toast" class="toast"></div>
-</main>
-<footer>ABSENSI PENGAJIAN · Data tersimpan di Google Spreadsheet</footer>
-<script src="app.js"></script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#f3f7f4;font-family:system-ui,Arial,sans-serif}
+header{height:48px;display:flex;align-items:center;gap:10px;padding:0 14px;color:#fff;background:#166534;font-weight:700}
+.mark{width:28px;height:28px;border-radius:8px;background:#ffffff30;display:grid;place-items:center}
+main{height:calc(100% - 48px)}iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+.fallback{position:fixed;right:12px;bottom:12px;padding:10px 14px;border-radius:24px;background:#14532d;color:white;text-decoration:none;font-size:13px;box-shadow:0 3px 14px #0002}
+@supports(height:100dvh){html,body{height:100dvh}main{height:calc(100dvh - 48px)}}
+</style></head><body>
+<header><span class="mark">✓</span><span>ABSENSI PENGAJIAN</span></header>
+<main><iframe src="https://script.google.com/macros/s/AKfycbzCY1ApjYkUUF4K8Db-GHbjE_JNHQ4OIQIQycoXVSKUmy0eLZqmDSzYfFRikyQvx-dN/exec" title="Aplikasi Absensi Pengajian" allow="clipboard-read; clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe></main>
+<a class="fallback" href="https://script.google.com/macros/s/AKfycbzCY1ApjYkUUF4K8Db-GHbjE_JNHQ4OIQIQycoXVSKUmy0eLZqmDSzYfFRikyQvx-dN/exec" target="_blank" rel="noopener">Buka aplikasi langsung</a>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}</script>
 </body></html>
