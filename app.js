@@ -1,5 +1,5 @@
 // Isi URL Web App Google Apps Script setelah deployment.
-const API_URL = "https://script.google.com/macros/s/AKfycbxDbTEDc2Xs6bsULPwA_V9uO0x2HnvS_-75ArOB7ekDI8WVMZ-xVrCQxiFvErgJQJdU/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbw3l8W04eeCO7PINhp4lWcGhTmxTUzBvHTOq-rnjMB4DrUN2cjLHn6FBJgllcmbmjZS/exec";
 const CATEGORIES = ["Generus PAUD","Generus TK","Generus SD","Generus SMP","Generus SMA","Pra Nikah","Dewasa","Lansia","Janda","Duda"];
 const STATUSES = ["Hadir","Izin","Sakit","Alpa"];
 let session = null, members = [], groups = [], attendanceDraft = {};
